@@ -1,15 +1,14 @@
-# PSO Sales Dashboard — Streamlit
+# PSO Sales Dashboard — Streamlit Deployment
 
-## Main file
-`streamlit_app.py`
+Main file: `streamlit_app.py`
 
-## Deploy
-Push this folder to GitHub and deploy it in Streamlit Community Cloud.
+Streamlit Cloud settings:
+- Branch: `main`
+- Main file path: `streamlit_app.py`
+- Python: 3.12
 
-The deployment package intentionally contains **no Excel input/output files**. Users upload the 10 reference workbooks plus one or more daily SAP sales files in the web interface.
-
-## Local test
-```bash
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
+Important:
+- Upload the 10 reference/master Excel files and the daily SAP Excel file(s) through the web interface.
+- Do not commit the large Excel input/output workbooks to GitHub.
+- The generated Excel downloads are created in the temporary Streamlit session workspace.
+- Downloads are deferred until the user clicks the button, which reduces memory use for large workbooks.

@@ -182,22 +182,34 @@ if generate:
 
         st.success("✅ Done! Your two files are ready.")
 
+        def open_result():
+            return open(result_path, "rb")
+
+        def open_merged():
+            return open(merged_path, "rb")
+
+        st.caption("The download files are prepared lazily so large Excel workbooks do not consume Streamlit memory until you click a download button.")
+
         col1, col2 = st.columns(2)
         with col1:
             st.download_button(
                 "⬇️ Download Result.xlsx",
-                data=result_path.read_bytes(),
+                data=open_result,
                 file_name="Result.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 use_container_width=True,
+                on_click="ignore",
+                key="download_result",
             )
         with col2:
             st.download_button(
                 "⬇️ Download FY 26-27 + Today's Input",
-                data=merged_path.read_bytes(),
+                data=open_merged,
                 file_name="Sale data FY 26-27 with Today's Input.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 use_container_width=True,
+                on_click="ignore",
+                key="download_merged",
             )
 
         with st.expander("Processing log"):

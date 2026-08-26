@@ -21,8 +21,7 @@ def main() -> None:
         writer.create_all()
         writer.save()
     except Exception as exc:
-        print(f"\nERROR: {exc}")
-        input("Press Enter to close...")
+        print(f"\nERROR: {type(exc).__name__}: {exc}")
         raise
 
 
