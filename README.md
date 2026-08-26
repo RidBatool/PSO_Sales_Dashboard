@@ -2,13 +2,13 @@
 
 Main file: `streamlit_app.py`
 
-Streamlit Cloud settings:
+Streamlit Cloud:
 - Branch: `main`
 - Main file path: `streamlit_app.py`
 - Python: 3.12
 
-Important:
-- Upload the 10 reference/master Excel files and the daily SAP Excel file(s) through the web interface.
-- Do not commit the large Excel input/output workbooks to GitHub.
-- The generated Excel downloads are created in the temporary Streamlit session workspace.
-- Downloads are deferred until the user clicks the button, which reduces memory use for large workbooks.
+The application explicitly checks that `openpyxl` is available and launches the
+dashboard worker with the same Python interpreter used by Streamlit.
+
+Do not upload large input/output Excel files to GitHub. Upload them through the
+web interface.
