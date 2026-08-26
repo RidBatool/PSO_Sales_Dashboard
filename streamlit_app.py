@@ -105,16 +105,6 @@ def save_uploaded(uploaded, destination: Path):
         f.write(uploaded.getbuffer())
 
 def run_dashboard():
-    # Verify the package in the exact Python environment used by Streamlit
-    # before starting the dashboard worker.
-    try:
-        import openpyxl
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "openpyxl is not installed in the Streamlit Python environment. "
-            "Please redeploy after committing requirements.txt."
-        ) from exc
-
     job_dir = Path(tempfile.mkdtemp(prefix="pso_sales_dashboard_"))
     input_dir = job_dir / "Input"
     daily_dir = job_dir / "Daily_Input"
@@ -153,17 +143,13 @@ def run_dashboard():
 
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
-    # Make the temporary job directory importable and preserve the Streamlit
-    # interpreter's existing module search path.
-    existing_pythonpath = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = str(job_dir) + (os.pathsep + existing_pythonpath if existing_pythonpath else "")
 
     progress = st.empty()
     progress.info("Processing Excel files. Large SAP workbooks can take several minutes...")
 
     try:
         completed = subprocess.run(
-            [sys.executable, "-m", "dashboard"],
+            [sys.executable, "dashboard.py"],
             cwd=job_dir,
             env=env,
             capture_output=True,
